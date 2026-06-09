@@ -13,6 +13,11 @@ setup(name='pymxsml',
     long_description=long_description,
     packages=find_packages(exclude=['demo', 'tests']),
     package_data={'pymxsml': ['README.md']},
+    entry_points={
+        'console_scripts': [
+            'pymxsml-diag=pymxsml.diagnostics:main',
+        ],
+    },
     author="support-sw",
     author_email="support-sw@metax-tech.com",
     classifiers=[
