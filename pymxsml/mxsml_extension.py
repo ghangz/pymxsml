@@ -194,9 +194,9 @@ def _generateErrorSubclass():
         return new
 
     this_module = sys.modules[__name__]
-    mxsmlErrorsNames = [x for x in dir(this_module) if x.startswith("MXSMLEXError_")]
+    mxsmlErrorsNames = [x for x in dir(this_module) if x.startswith("MXSMLEX_ERROR_")]
     for err_name in mxsmlErrorsNames:
-        class_name = "MXSMLEXError_" + string.capwords(err_name.replace("MXSMLEXError_", ""), "_").replace("_", "")
+        class_name = "MXSMLEXError_" + string.capwords(err_name.replace("MXSMLEX_ERROR_", ""), "_").replace("_", "")
         err_val = getattr(this_module, err_name)
         new_error_class = type(class_name, (MXSMLEXError,), {"__new__": generate_new_func(err_val)})
         new_error_class.__module__ = __name__
